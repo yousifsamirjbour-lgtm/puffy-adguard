@@ -41,9 +41,9 @@
     - Tab 2: `18/18 PASS`, `0` missed, `0` false alarms.
     - Tab 3: Live sliders updated `47.2% (MET)` -> `-33.3% (MISSED)`.
 - [x] **Phase 7: Remotion Live Interactive Demo Video (`demo/puffy-adguard-demo.mp4`)**
-  - Generated 5 natural neural voiceover MP3s (`en-US-BrianNeural`, `+24%` pace) and frame-accurate `remotion/src/audioTimings.json`.
+  - Generated 5 natural neural voiceover MP3s (`en-US-BrianNeural`, `rate="-5%"`, normalized via `ffmpeg` to **48000 Hz, stereo, 192k MP3** with zero tempo scaling) and frame-accurate `remotion/src/audioTimings.json`.
   - Recorded 3 live `1920x1080` interactive Playwright clips (`clip_scenario_a.mp4`, `clip_scenario_c.mp4`, `clip_eval_and_roi.mp4`) at `-crf 15` against the running app.
-  - Rendered `demo/puffy-adguard-demo.mp4`: **`1920x1080` · `30 fps` · `66.03s` (`1979 frames`) · `16.16 MB` (`1958 kbps`) · `h264 + aac`**.
+  - Rendered `demo/puffy-adguard-demo.mp4`: **`1920x1080` · `30 fps` · `86.33s` (`2590 frames`) · `20.6 MB` · `h264 + aac (48000 Hz stereo)`**.
   - Visually inspected extracted PNG frames (intro, Scenario A, Eval Suite, ROI Model, outro) confirming razor-sharp text and `https://puffyai.duckdns.org` branding.
 - [x] **Phase 8: Terraform (`$0` Audit), Documentation (`README.md`) & CI/CD Workflow**
   - Verified `infra/terraform/` contains `0` `resource` blocks (strictly read-only `data` sources referencing existing Free Tier `i-02ebb767c08c8d155` / `13.62.51.232` / `sg-037265bd60b3c1ca3`), `terraform fmt -check` passed, and CI enforces `terraform init -backend=false && terraform validate` + zero-resource guard.
@@ -64,6 +64,6 @@
    * *DNS & HTTPS:* `puffyai.duckdns.org` resolves to **`13.62.51.232`**; Let's Encrypt SSL provisioned via Certbot (valid until `2027-03-02`, HTTP `301` redirect to HTTPS active).
 2. **Live URL:** **`https://puffyai.duckdns.org`** (verified `HTTP 200 OK` + live Playwright MCP E2E pass on Scenario A & 18/18 Eval Suite with 0 console/network errors).
 3. **GitHub Repository URL:** [`https://github.com/yousifsamirjbour-lgtm/puffy-adguard`](https://github.com/yousifsamirjbour-lgtm/puffy-adguard)
-4. **Final Demo Video Path:** `demo/puffy-adguard-demo.mp4` (`1920x1080`, `30 fps`, `66.03s` / `1979` frames, `16.16 MB`, `h264 + aac`, `en-US-BrianNeural` voiceover).
+4. **Final Demo Video Path:** `demo/puffy-adguard-demo.mp4` (`1920x1080`, `30 fps`, `86.33s` / `2590` frames, `20.6 MB`, `h264 + aac 48kHz stereo`, `en-US-BrianNeural` at `-5%` natural pacing).
 5. **Eval Results:** **`18/18 passed`** · **`100.0%` Recall** · **`0` Missed Violations** · **`0` False Alarms (`0.0%`)** · **`RELEASE GATE: PASS`** (plus **`10/10` pytest** passing).
 6. **AWS Cost Audit Confirmation:** **`$0` incremental cost** — Terraform uses read-only `data` sources (`0` billable resources), reuses existing `t3.micro` EC2 `i-02ebb767c08c8d155`, and `SocialFeed`, `Sentinel`, and `ajaia-docs` remain healthy (`200 OK`).

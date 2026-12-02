@@ -2,8 +2,10 @@
   "fps": 30,
   "width": 1920,
   "height": 1080,
-  "totalDurationFrames": 1979,
-  "totalDurationSec": 65.97,
+  "voice": "en-US-BrianNeural",
+  "rate": "-5%",
+  "totalDurationFrames": 2590,
+  "totalDurationSec": 86.33,
   "segments": [
     {
       "id": "intro",
@@ -12,10 +14,10 @@
       "audioFile": "audio/intro.mp3",
       "clip": null,
       "url": "https://puffyai.duckdns.org",
-      "audioDurationSec": 8.544,
+      "audioDurationSec": 11.184,
       "startFrame": 0,
-      "durationInFrames": 272,
-      "audioDelayFrames": 6
+      "durationInFrames": 357,
+      "audioDelayFrames": 9
     },
     {
       "id": "clip1_scenario_a",
@@ -24,10 +26,10 @@
       "audioFile": "audio/clip1_scenario_a.mp3",
       "clip": "clips/clip_scenario_a.mp4",
       "url": null,
-      "audioDurationSec": 25.536,
-      "startFrame": 284,
-      "durationInFrames": 782,
-      "audioDelayFrames": 6
+      "audioDurationSec": 33.336,
+      "startFrame": 372,
+      "durationInFrames": 1022,
+      "audioDelayFrames": 9
     },
     {
       "id": "clip2_scenario_c",
@@ -36,10 +38,10 @@
       "audioFile": "audio/clip2_scenario_c.mp3",
       "clip": "clips/clip_scenario_c.mp4",
       "url": null,
-      "audioDurationSec": 8.832,
-      "startFrame": 1078,
-      "durationInFrames": 280,
-      "audioDelayFrames": 6
+      "audioDurationSec": 11.544,
+      "startFrame": 1409,
+      "durationInFrames": 368,
+      "audioDelayFrames": 9
     },
     {
       "id": "clip3_eval_roi",
@@ -48,10 +50,10 @@
       "audioFile": "audio/clip3_eval_roi.mp3",
       "clip": "clips/clip_eval_and_roi.mp4",
       "url": null,
-      "audioDurationSec": 12.816,
-      "startFrame": 1370,
-      "durationInFrames": 400,
-      "audioDelayFrames": 6
+      "audioDurationSec": 16.752,
+      "startFrame": 1792,
+      "durationInFrames": 524,
+      "audioDelayFrames": 9
     },
     {
       "id": "outro",
@@ -60,10 +62,10 @@
       "audioFile": "audio/outro.mp3",
       "clip": null,
       "url": "https://puffyai.duckdns.org",
-      "audioDurationSec": 6.048,
-      "startFrame": 1782,
-      "durationInFrames": 197,
-      "audioDelayFrames": 6
+      "audioDurationSec": 7.92,
+      "startFrame": 2331,
+      "durationInFrames": 259,
+      "audioDelayFrames": 9
     }
   ]
 }
