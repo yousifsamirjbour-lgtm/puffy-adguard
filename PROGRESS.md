@@ -49,4 +49,25 @@
 - [x] **Phase 8: Terraform (`$0` Audit), Documentation (`README.md`) & CI/CD Workflow**
   - Verified `infra/terraform/` contains `0` `resource` blocks (strictly read-only `data` sources referencing existing Free Tier `i-02ebb767c08c8d155` / `13.62.51.232` / `sg-037265bd60b3c1ca3`), `terraform fmt -check` passed, and CI enforces `terraform init -backend=false && terraform validate` + zero-resource guard.
   - Created `README.md` and `.github/workflows/ci-cd.yml` (`ci` + `terraform-audit` + `cd` SSH deploy).
-- [ ] **Phase 9: GitHub Repo, Zero-Cost AWS EC2 Deploy, CI/CD Verification & Live Check**
+- [x] **Phase 9: GitHub Repo, Zero-Cost AWS EC2 Deploy, CI/CD Verification & Live Check**
+  - Secret hygiene scan passed (`0` Groq key leaks, `.env` and spec files gitignored).
+  - Created public GitHub repository [`https://github.com/yousifsamirjbour-lgtm/puffy-adguard`](https://github.com/yousifsamirjbour-lgtm/puffy-adguard), set Actions secrets (`GROQ_API_KEY`, `EC2_HOST`, `EC2_USER`, `EC2_SSH_KEY`), and pushed `main`.
+  - Deployed `puffy-adguard` Docker container (`mem_limit: 384m`, `127.0.0.1:8091`) on existing Free Tier EC2 (`13.62.51.232`), configured Nginx `/etc/nginx/sites-available/puffyai.duckdns.org`, and verified `HTTP 200 OK` via `Host: puffyai.duckdns.org`.
+  - GitHub Actions CI/CD (`46929947493`): **ALL 3 JOBS GREEN** (`Terraform $0 Cost & Read-Only Data Audit`, `Backend Tests, 18-Case Eval Gate & Frontend Build`, `Zero-Cost Deploy to Existing AWS EC2`).
+  - Verified existing apps remain healthy (`SocialFeed`: `200`, `Sentinel`: `200`, `ajaia-docs`: healthy, `5.5 GB` disk free on EC2).
+  - Verified live AWS EC2 container via Playwright MCP (`Scenario A` -> `BLOCKED` + `Post-Rewrite Guardrail Check: PASSED`; `Eval Suite` -> `PASS (18/18)`; 0 console errors).
+
+---
+
+## Final Executive Summary (Step 9.4)
+
+1. **AWS EC2 Public IP:** **`13.62.51.232`** (existing Free Tier instance `i-02ebb767c08c8d155`, `eu-north-1`).
+   * *DNS / HTTPS Handoff:* `puffyai.duckdns.org` currently still resolves to `196.153.25.110`. Once you update DuckDNS to **`13.62.51.232`**, enable free Let's Encrypt HTTPS with this single command:
+     ```bash
+     ssh joupro "sudo certbot --nginx -d puffyai.duckdns.org --non-interactive --agree-tos --redirect"
+     ```
+2. **Live URL:** `https://puffyai.duckdns.org` (HTTP reverse proxy on `13.62.51.232:80` already verified `200 OK` via `Host: puffyai.duckdns.org`).
+3. **GitHub Repository URL:** [`https://github.com/yousifsamirjbour-lgtm/puffy-adguard`](https://github.com/yousifsamirjbour-lgtm/puffy-adguard)
+4. **Final Demo Video Path:** `demo/puffy-adguard-demo.mp4` (`1920x1080`, `30 fps`, `66.03s` / `1979` frames, `16.16 MB`, `h264 + aac`, `en-US-BrianNeural` voiceover).
+5. **Eval Results:** **`18/18 passed`** · **`100.0%` Recall** · **`0` Missed Violations** · **`0` False Alarms (`0.0%`)** · **`RELEASE GATE: PASS`** (plus **`10/10` pytest** passing).
+6. **AWS Cost Audit Confirmation:** **`$0` incremental cost** — Terraform uses read-only `data` sources (`0` billable resources), reuses existing `t3.micro` EC2 `i-02ebb767c08c8d155`, and `SocialFeed`, `Sentinel`, and `ajaia-docs` remain healthy (`200 OK`).
