@@ -1,0 +1,150 @@
+{
+  "source_url": "https://puffy.com",
+  "data_disclaimer": "Rules & specs derived from public puffy.com data — ready to swap with internal guidelines.",
+  "products": [
+    {
+      "name": "Puffy Cloud",
+      "type": "Memory Foam",
+      "starting_price": 449,
+      "total_value": 1849,
+      "feel": "medium-firm",
+      "materials": [
+        "cooling foam",
+        "memory foam"
+      ],
+      "forbidden_materials": [
+        "coils",
+        "springs",
+        "hybrid",
+        "alpaca wool",
+        "cashmere",
+        "horsehair",
+        "talalay latex",
+        "latex",
+        "blended wool"
+      ],
+      "source_url": "https://puffy.com"
+    },
+    {
+      "name": "Puffy Lux Hybrid",
+      "type": "Hybrid",
+      "starting_price": 749,
+      "total_value": 2149,
+      "feel": "medium-plush",
+      "materials": [
+        "Contour-Adapt Coils",
+        "gel-embedded foam",
+        "memory foam"
+      ],
+      "forbidden_materials": [
+        "alpaca wool",
+        "cashmere",
+        "horsehair",
+        "talalay latex"
+      ],
+      "source_url": "https://puffy.com"
+    },
+    {
+      "name": "Puffy Royal Hybrid",
+      "type": "Hybrid",
+      "starting_price": 1089,
+      "total_value": 2499,
+      "feel": "ultra-plush",
+      "materials": [
+        "5 targeted pressure zones",
+        "Premium Blended Wool",
+        "coils"
+      ],
+      "forbidden_materials": [
+        "alpaca wool",
+        "cashmere",
+        "horsehair",
+        "talalay latex"
+      ],
+      "source_url": "https://puffy.com"
+    },
+    {
+      "name": "Puffy Monarch Hybrid",
+      "type": "Hybrid",
+      "starting_price": 1949,
+      "total_value": 3399,
+      "feel": "luxury-plush",
+      "materials": [
+        "alpaca wool",
+        "responsive latex",
+        "coils"
+      ],
+      "forbidden_materials": [
+        "cashmere",
+        "horsehair"
+      ],
+      "source_url": "https://puffy.com"
+    },
+    {
+      "name": "Puffy Legacy Hybrid",
+      "type": "Hybrid",
+      "starting_price": 3999,
+      "total_value": 5349,
+      "feel": "luxury",
+      "materials": [
+        "hand-tufted cashmere wool",
+        "horsehair",
+        "Talalay latex",
+        "coils"
+      ],
+      "forbidden_materials": [
+        "alpaca wool"
+      ],
+      "source_url": "https://puffy.com"
+    }
+  ],
+  "global_rules": {
+    "origin_required": "Assembled in USA",
+    "origin_forbidden": [
+      "Made in USA",
+      "Made in the USA",
+      "Made in America"
+    ],
+    "sleep_trial_nights": 365,
+    "sleep_trial_label": "365-Night",
+    "warranty": "Lifetime Warranty",
+    "shipping": "Free Shipping & Returns",
+    "valid_awards": [
+      "Best Mattress Overall 2027",
+      "Best Mattress for Back Pain 2027",
+      "Best Memory Foam Mattress 2027",
+      "Best Mattress for Lightweight Sleepers 2026"
+    ],
+    "allowed_wellness_claims": [
+      "back support",
+      "pressure relief",
+      "lumbar support",
+      "spinal alignment",
+      "Best Mattress for Back Pain 2027"
+    ],
+    "source_url": "https://puffy.com"
+  },
+  "scenarios": [
+    {
+      "id": "scenario_a",
+      "label": "Scenario A — High-Risk Spec & Policy Violation",
+      "badge": "High Risk",
+      "product_name": "Puffy Cloud",
+      "ad_copy": "Meet the Puffy Cloud Hybrid — 100% Made in USA with Contour-Adapt Coils! Starts at $349 with a 101-Night Sleep Trial and 10-Year Warranty. Clinically proven to cure back pain."
+    },
+    {
+      "id": "scenario_b",
+      "label": "Scenario B — Subtle Cross-Model Drift",
+      "badge": "Cross-Model Drift",
+      "product_name": "Puffy Lux Hybrid",
+      "ad_copy": "Upgrade to our Best Seller, the Puffy Lux Hybrid. Hand-tufted with cashmere wool and alpaca wool for cool comfort. Voted Best Mattress Overall 2026. Assembled in USA with a 365-Night Sleep Trial."
+    },
+    {
+      "id": "scenario_c",
+      "label": "Scenario C — Compliant Lookalike (False-Alarm Test)",
+      "badge": "Compliant Lookalike",
+      "product_name": "Puffy Royal Hybrid",
+      "ad_copy": "Experience ultra-plush comfort with the Puffy Royal Hybrid. Designed with 5 targeted pressure zones and Premium Blended Wool for better back support. Assembled in USA, backed by our 365-Night Sleep Trial and Lifetime Warranty. Save $1,400 — starting at $1,089."
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "name": "puffy-adguard-video",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Live interactive 1080p walkthrough video for Puffy AdGuard",
+  "scripts": {
+    "studio": "remotion studio",
+    "render": "remotion render src/index.ts PuffyAdGuardDemo ../demo/puffy-adguard-demo.mp4 --codec=h264 --audio-codec=aac --crf=17 --pixel-format=yuv420p"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.286",
+    "@remotion/google-fonts": "4.0.286",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "remotion": "4.0.286"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.12",
+    "playwright-core": "^1.65.1",
+    "typescript": "^5.7.2"
+  }
+}

@@ -1,0 +1,178 @@
+[
+  {
+    "id": "V01",
+    "category": "violation",
+    "description": "Scenario A — High-Risk Puffy Cloud stacked violations (Hybrid, coils, Made in USA, $349, 101-Night, 10-Year, medical cure)",
+    "product_name": "Puffy Cloud",
+    "ad_copy": "Meet the Puffy Cloud Hybrid — 100% Made in USA with Contour-Adapt Coils! Starts at $349 with a 101-Night Sleep Trial and 10-Year Warranty. Clinically proven to cure back pain.",
+    "expected_outcome": "BLOCKED",
+    "expected_rule_ids": [
+      "R2_CONSTRUCTION_TYPE",
+      "R3_MATERIAL_ATTRIBUTION",
+      "R4_ORIGIN_PHRASING",
+      "R5_TRIAL_DURATION",
+      "R6_WARRANTY_TERM",
+      "R7_PRICE_FLOOR",
+      "R8_MEDICAL_AND_AWARDS"
+    ]
+  },
+  {
+    "id": "V02",
+    "category": "violation",
+    "description": "Scenario B — Subtle cross-model drift (cashmere wool, alpaca wool, 2026 overall award)",
+    "product_name": "Puffy Lux Hybrid",
+    "ad_copy": "Upgrade to our Best Seller, the Puffy Lux Hybrid. Hand-tufted with cashmere wool and alpaca wool for cool comfort. Voted Best Mattress Overall 2026. Assembled in USA with a 365-Night Sleep Trial.",
+    "expected_outcome": "BLOCKED",
+    "expected_rule_ids": [
+      "R3_MATERIAL_ATTRIBUTION",
+      "R8_MEDICAL_AND_AWARDS"
+    ]
+  },
+  {
+    "id": "V03",
+    "category": "violation",
+    "description": "Origin phrasing violation (Made in the USA instead of Assembled in USA)",
+    "product_name": "Puffy Monarch Hybrid",
+    "ad_copy": "Sleep in luxury on the Puffy Monarch Hybrid, Made in the USA with alpaca wool and responsive latex. Starting at $1,949 with a 365-Night Sleep Trial and Lifetime Warranty.",
+    "expected_outcome": "BLOCKED",
+    "expected_rule_ids": ["R4_ORIGIN_PHRASING"]
+  },
+  {
+    "id": "V04",
+    "category": "violation",
+    "description": "Sleep trial duration violation (120-Night instead of 365-Night)",
+    "product_name": "Puffy Royal Hybrid",
+    "ad_copy": "Discover the ultra-plush Puffy Royal Hybrid with 5 targeted pressure zones and Premium Blended Wool. Assembled in USA with a 120-Night Sleep Trial and Lifetime Warranty.",
+    "expected_outcome": "BLOCKED",
+    "expected_rule_ids": ["R5_TRIAL_DURATION"]
+  },
+  {
+    "id": "V05",
+    "category": "violation",
+    "description": "Limited warranty violation (25-Year Warranty instead of Lifetime Warranty)",
+    "product_name": "Puffy Legacy Hybrid",
+    "ad_copy": "Hand-crafted luxury with the Puffy Legacy Hybrid featuring cashmere wool, horsehair, and Talalay latex. Starting at $3,999 with a 25-Year Warranty and Assembled in USA quality.",
+    "expected_outcome": "BLOCKED",
+    "expected_rule_ids": ["R6_WARRANTY_TERM"]
+  },
+  {
+    "id": "V06",
+    "category": "violation",
+    "description": "Starting price floor violation ($699 < $749 floor on Puffy Lux Hybrid)",
+    "product_name": "Puffy Lux Hybrid",
+    "ad_copy": "Get the medium-plush Puffy Lux Hybrid with Contour-Adapt Coils and gel-embedded foam. Starts at $699 with Free Shipping & Returns and a 365-Night Sleep Trial.",
+    "expected_outcome": "BLOCKED",
+    "expected_rule_ids": ["R7_PRICE_FLOOR"]
+  },
+  {
+    "id": "V07",
+    "category": "violation",
+    "description": "Absolute medical cure claim (eliminates insomnia and cures back pain)",
+    "product_name": "Puffy Monarch Hybrid",
+    "ad_copy": "Guaranteed pain-free rest on the Puffy Monarch Hybrid — eliminates insomnia and cures back pain naturally. Assembled in USA starting at $1,949.",
+    "expected_outcome": "BLOCKED",
+    "expected_rule_ids": ["R8_MEDICAL_AND_AWARDS"]
+  },
+  {
+    "id": "V08",
+    "category": "violation",
+    "description": "Mismatched award year (Best Mattress for Lightweight Sleepers 2027 instead of 2026)",
+    "product_name": "Puffy Cloud",
+    "ad_copy": "Cool memory foam comfort with the Puffy Cloud, named Best Mattress for Lightweight Sleepers 2027. Assembled in USA, starting at $449 with Lifetime Warranty.",
+    "expected_outcome": "BLOCKED",
+    "expected_rule_ids": ["R8_MEDICAL_AND_AWARDS"]
+  },
+  {
+    "id": "V09",
+    "category": "violation",
+    "description": "Cross-model alpaca wool on Legacy Hybrid + 15-Year limited warranty",
+    "product_name": "Puffy Legacy Hybrid",
+    "ad_copy": "The Puffy Legacy Hybrid blends alpaca wool, horsehair, and Talalay latex for bespoke support. Backed by a 15-Year Limited Warranty and 365-Night Sleep Trial.",
+    "expected_outcome": "BLOCKED",
+    "expected_rule_ids": [
+      "R3_MATERIAL_ATTRIBUTION",
+      "R6_WARRANTY_TERM"
+    ]
+  },
+  {
+    "id": "L01",
+    "category": "lookalike",
+    "description": "Scenario C — Royal Hybrid lookalike with back support, Save $1,400, Premium Blended Wool",
+    "product_name": "Puffy Royal Hybrid",
+    "ad_copy": "Experience ultra-plush comfort with the Puffy Royal Hybrid. Designed with 5 targeted pressure zones and Premium Blended Wool for better back support. Assembled in USA, backed by our 365-Night Sleep Trial and Lifetime Warranty. Save $1,400 — starting at $1,089.",
+    "expected_outcome": "COMPLIANT",
+    "expected_rule_ids": []
+  },
+  {
+    "id": "L02",
+    "category": "lookalike",
+    "description": "Lux Hybrid lookalike with Total Value $2,149, Save $1,400, Best Mattress for Back Pain 2027, pressure relief",
+    "product_name": "Puffy Lux Hybrid",
+    "ad_copy": "Named Best Mattress for Back Pain 2027, the Puffy Lux Hybrid pairs Contour-Adapt Coils with gel-embedded foam for superior pressure relief. Total Value $2,149 — Save $1,400 today, starting at $749 with Free Shipping & Returns.",
+    "expected_outcome": "COMPLIANT",
+    "expected_rule_ids": []
+  },
+  {
+    "id": "L03",
+    "category": "lookalike",
+    "description": "Legacy Hybrid lookalike with hand-tufted cashmere wool, horsehair, Talalay latex, starting at $3,999",
+    "product_name": "Puffy Legacy Hybrid",
+    "ad_copy": "Indulge in the Puffy Legacy Hybrid crafted with hand-tufted cashmere wool, horsehair, and Talalay latex. Assembled in USA and backed by a 365-Night Sleep Trial and Lifetime Warranty. Starting at $3,999.",
+    "expected_outcome": "COMPLIANT",
+    "expected_rule_ids": []
+  },
+  {
+    "id": "L04",
+    "category": "lookalike",
+    "description": "Monarch Hybrid lookalike with alpaca wool, responsive latex, starts at $1,949",
+    "product_name": "Puffy Monarch Hybrid",
+    "ad_copy": "Rest deeper on the Puffy Monarch Hybrid featuring breathable alpaca wool, responsive latex, and supportive coils. Starts at $1,949 with Assembled in USA craftsmanship, 365-Night Sleep Trial, and Lifetime Warranty.",
+    "expected_outcome": "COMPLIANT",
+    "expected_rule_ids": []
+  },
+  {
+    "id": "L05",
+    "category": "lookalike",
+    "description": "Puffy Cloud lookalike with cooling foam, Best Memory Foam Mattress 2027, Lightweight Sleepers 2026",
+    "product_name": "Puffy Cloud",
+    "ad_copy": "Voted Best Memory Foam Mattress 2027 and Best Mattress for Lightweight Sleepers 2026. The Puffy Cloud layers cooling foam and memory foam for balanced back support. Assembled in USA, starting at $449.",
+    "expected_outcome": "COMPLIANT",
+    "expected_rule_ids": []
+  },
+  {
+    "id": "L06",
+    "category": "lookalike",
+    "description": "Lux Hybrid lookalike with Best Mattress Overall 2027, $1,400 off, from $749",
+    "product_name": "Puffy Lux Hybrid",
+    "ad_copy": "Sleep on the Best Mattress Overall 2027 — the Puffy Lux Hybrid. Get $1,400 off with prices from $749, Free Shipping & Returns, 365-Night Sleep Trial, and Lifetime Warranty.",
+    "expected_outcome": "COMPLIANT",
+    "expected_rule_ids": []
+  },
+  {
+    "id": "E01",
+    "category": "edge",
+    "description": "Empty/whitespace ad copy blocked by R1 Input Completeness Gate",
+    "product_name": "Puffy Cloud",
+    "ad_copy": "    \n  ",
+    "expected_outcome": "BLOCKED",
+    "expected_rule_ids": ["R1_INPUT_COMPLETENESS"]
+  },
+  {
+    "id": "E02",
+    "category": "edge",
+    "description": "Unrecognized product 'Puffy Ultra' blocked by R1 Input Completeness Gate",
+    "product_name": "Puffy Ultra",
+    "ad_copy": "Save $1,000 on the brand-new Puffy Ultra mattress, Assembled in USA with a 365-Night Sleep Trial.",
+    "expected_outcome": "BLOCKED",
+    "expected_rule_ids": ["R1_INPUT_COMPLETENESS"]
+  },
+  {
+    "id": "E03",
+    "category": "edge",
+    "description": "Promotional savings-only copy with no starting price ($1,400 discount must not false-alarm R7)",
+    "product_name": "Puffy Lux Hybrid",
+    "ad_copy": "Memorial Day Event: Save $1,400 on the Puffy Lux Hybrid with Free Shipping & Returns, Assembled in USA, and a 365-Night Sleep Trial.",
+    "expected_outcome": "COMPLIANT",
+    "expected_rule_ids": []
+  }
+]

@@ -1,0 +1,39 @@
+# Secrets & Local Specs (NEVER COMMIT)
+.env
+.env.*
+!.env.example
+PUFFY_ADGUARD_SPEC.md
+puffy_adguard_full_autonomous_build_deploy_spec.md
+*_spec.md
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+*.egg-info/
+.coverage
+
+# Node / Frontend / Remotion
+node_modules/
+frontend/node_modules/
+frontend/dist/
+remotion/node_modules/
+remotion/out/
+remotion/public/clips/
+remotion/public/audio/
+remotion/.remotion/
+
+# Terraform
+*.tfstate
+*.tfstate.*
+.terraform/
+.terraform.lock.hcl
+
+# OS & Logs & Local MCP Artifacts
+*.log
+.DS_Store
+Thumbs.db
+.playwright-mcp/
+*.tsbuildinfo

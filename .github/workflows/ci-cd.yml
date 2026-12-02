@@ -1,0 +1,95 @@
+name: Puffy AdGuard CI/CD
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  ci:
+    name: Backend Tests, 18-Case Eval Gate & Frontend Build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Python dependencies
+        run: pip install --no-cache-dir -r requirements.txt
+
+      - name: Run pytest suite
+        run: pytest backend/tests/ -v
+
+      - name: Run 18-case deterministic eval release gate
+        run: python backend/evals/run_eval.py
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Install and build React frontend
+        working-directory: frontend
+        run: |
+          npm install --no-audit --no-fund
+          npm run build
+
+  terraform-audit:
+    name: Terraform $0 Cost & Read-Only Data Audit
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: hashicorp/setup-terraform@v3
+
+      - name: Enforce zero billable resource blocks
+        working-directory: infra/terraform
+        run: |
+          if grep -rnE '^\s*resource\s+"' *.tf; then
+            echo "ERROR: Billable Terraform resource block detected! Only read-only data sources allowed."
+            exit 1
+          fi
+          terraform fmt -check
+          terraform init -backend=false
+          terraform validate
+
+  cd:
+    name: Zero-Cost Deploy to Existing AWS EC2
+    needs: [ci, terraform-audit]
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Deploy container via SSH and verify health
+        uses: appleboy/ssh-action@v1.2.0
+        with:
+          host: ${{ secrets.EC2_HOST }}
+          username: ${{ secrets.EC2_USER }}
+          key: ${{ secrets.EC2_SSH_KEY }}
+          script: |
+            set -euo pipefail
+            cd ~/puffy-adguard
+            git fetch origin main
+            git reset --hard origin/main
+            cat > .env << 'EOF'
+            LLM_PROVIDER=groq
+            LLM_MODEL=qwen/qwen3.8-27b
+            LLM_FALLBACK_MODEL=openai/gpt-oss-120b
+            LLM_BASE_URL=https://api.groq.com/openai/v1
+            GROQ_API_KEY=${{ secrets.GROQ_API_KEY }}
+            APP_PORT=8091
+            EOF
+            sudo docker compose up -d --build
+            sudo docker builder prune -f
+            sudo docker image prune -f
+            for i in $(seq 1 15); do
+              if curl -sf http://127.0.0.1:8091/api/health > /dev/null; then
+                echo "Healthy!"
+                curl -s http://127.0.0.1:8091/api/health
+                exit 0
+              fi
+              sleep 2
+            done
+            echo "Health check failed after 30s"
+            exit 1
