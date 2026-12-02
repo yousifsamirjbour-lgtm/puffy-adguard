@@ -1,9 +1,8 @@
 # Puffy AdGuard — Autonomous Build, Test & Deploy Progress
 
-> **ACTION REQUIRED FOR DNS HANDOFF (`puffyai.duckdns.org`):**
-> * **Existing AWS Free Tier EC2 Public IP:** **`13.62.51.232`**
-> * **AWS Instance:** `i-02ebb767c08c8d155` (`t3.micro`, region `eu-north-1`, Security Group `sg-037265bd60b3c1ca3`)
-> * **Current DNS Status:** `puffyai.duckdns.org` currently resolves to `196.153.25.110`. Please update DuckDNS for `puffyai` to **`13.62.51.232`** ($0 incremental AWS cost — reusing existing instance alongside SocialFeed & Sentinel).
+> **LIVE PRODUCTION STATUS (`https://puffyai.duckdns.org`):**
+> * **AWS Free Tier EC2 Public IP:** **`13.62.51.232`** (`i-02ebb767c08c8d155`, `eu-north-1`)
+> * **DNS & HTTPS Status:** `puffyai.duckdns.org` resolves to `13.62.51.232` with valid Let's Encrypt HTTPS (`2027-03-02` expiry, `$0` incremental AWS cost).
 
 ---
 
@@ -62,11 +61,8 @@
 ## Final Executive Summary (Step 9.4)
 
 1. **AWS EC2 Public IP:** **`13.62.51.232`** (existing Free Tier instance `i-02ebb767c08c8d155`, `eu-north-1`).
-   * *DNS / HTTPS Handoff:* `puffyai.duckdns.org` currently still resolves to `196.153.25.110`. Once you update DuckDNS to **`13.62.51.232`**, enable free Let's Encrypt HTTPS with this single command:
-     ```bash
-     ssh joupro "sudo certbot --nginx -d puffyai.duckdns.org --non-interactive --agree-tos --redirect"
-     ```
-2. **Live URL:** `https://puffyai.duckdns.org` (HTTP reverse proxy on `13.62.51.232:80` already verified `200 OK` via `Host: puffyai.duckdns.org`).
+   * *DNS & HTTPS:* `puffyai.duckdns.org` resolves to **`13.62.51.232`**; Let's Encrypt SSL provisioned via Certbot (valid until `2027-03-02`, HTTP `301` redirect to HTTPS active).
+2. **Live URL:** **`https://puffyai.duckdns.org`** (verified `HTTP 200 OK` + live Playwright MCP E2E pass on Scenario A & 18/18 Eval Suite with 0 console/network errors).
 3. **GitHub Repository URL:** [`https://github.com/yousifsamirjbour-lgtm/puffy-adguard`](https://github.com/yousifsamirjbour-lgtm/puffy-adguard)
 4. **Final Demo Video Path:** `demo/puffy-adguard-demo.mp4` (`1920x1080`, `30 fps`, `66.03s` / `1979` frames, `16.16 MB`, `h264 + aac`, `en-US-BrianNeural` voiceover).
 5. **Eval Results:** **`18/18 passed`** · **`100.0%` Recall** · **`0` Missed Violations** · **`0` False Alarms (`0.0%`)** · **`RELEASE GATE: PASS`** (plus **`10/10` pytest** passing).
